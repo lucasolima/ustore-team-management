@@ -11,6 +11,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Loader2 } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 
+import { login } from "@/api/login"
+import axios from "axios"
+
 export function LoginForm() {
   const { t } = useLanguage()
   const [email, setEmail] = useState("")
@@ -25,19 +28,13 @@ export function LoginForm() {
     setError("")
 
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      })
+     const { token, user } = await login(email, password);
+     if (!token) console.error("No token received");
+     localStorage.setItem("authToken", token);
+     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+     console.log("User logged in:", user);
+     router.push("/dashboard");
 
-      const data = await response.json()
-
-      if (response.ok) {
-        window.location.href = "/dashboard"
-      } else {
-        setError(data.error || t('auth.login_error'))
-      }
     } catch (err) {
       setError(t('auth.network_error'))
     } finally {

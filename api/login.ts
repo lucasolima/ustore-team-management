@@ -22,5 +22,3 @@ export async function login(email: string, password: string) {
     console.error("Error:", error);
   }
 }
-
-login("lucas@corp.com", "Lucas1$");
