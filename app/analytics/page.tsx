@@ -1,6 +1,6 @@
 // Mentoria/app/analytics/page.tsx
 import { redirect } from "next/navigation"
-import { getCurrentUser } from "@/lib/auth"
+import { getCurrentUser } from "@/api/getCurrentUser"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { AnalyticsOverview } from "@/components/analytics/analytics-overview"
 import { TaskAnalytics } from "@/components/analytics/task-analytics"
@@ -12,7 +12,7 @@ import { AnalyticsHeader, AnalyticsTabLabel } from "@/components/analytics/analy
 export default async function AnalyticsPage() {
   const user = await getCurrentUser()
 
-  if (!user || (user.role !== "admin" && user.role !== "manager")) {
+  if (!user || (user.role !== "ADMIN" && user.role !== "manager")) {
     redirect("/dashboard")
   }
 

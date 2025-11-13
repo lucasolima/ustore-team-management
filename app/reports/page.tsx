@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation"
-import { getCurrentUser } from "@/lib/auth"
+import { getCurrentUser } from "@/api/getCurrentUser"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { ReportsOverview } from "@/components/reports/reports-overview"
 import { ReportsPageContent } from "@/components/reports/reports-page-content"
@@ -7,7 +7,7 @@ import { ReportsPageContent } from "@/components/reports/reports-page-content"
 export default async function ReportsPage() {
   const user = await getCurrentUser()
 
-  if (!user || (user.role !== "admin" && user.role !== "manager")) {
+  if (!user || (user.role !== "ADMIN" && user.role !== "manager")) {
     redirect("/dashboard")
   }
 

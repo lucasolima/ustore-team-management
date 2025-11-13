@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation"
-import { getCurrentUser } from "@/lib/auth"
+import { getCurrentUser } from "@/api/getCurrentUser"
 import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { ProfileForm } from "@/components/profile/profile-form"
 
