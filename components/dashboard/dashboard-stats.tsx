@@ -63,28 +63,28 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
       value: stats.totalMembers.toString(),
       icon: Users,
       description: t('dashboard.stats.members_registered'),
-      visible: ["admin", "manager"],
+      visible: ["ADMIN", "manager"],
     },
     {
       title: t('dashboard.stats.active_tasks'),
       value: stats.activeTasks.toString(),
       icon: CheckSquare,
       description: t('dashboard.stats.not_completed'),
-      visible: ["admin", "manager", "member"],
+      visible: ["ADMIN", "manager", "member"],
     },
     {
       title: t('dashboard.stats.pending_reviews'),
       value: stats.pendingReviews.toString(),
       icon: Clock,
       description: t('dashboard.stats.awaiting_approval'),
-      visible: ["admin", "manager"],
+      visible: ["ADMIN", "manager"],
     },
     {
       title: t('dashboard.stats.team_performance'),
       value: `${stats.completionRate}%`,
       icon: TrendingUp,
       description: t('dashboard.stats.completion_rate'),
-      visible: ["admin", "manager"],
+      visible: ["ADMIN", "manager"],
     },
   ];
 
@@ -103,14 +103,14 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
   return (
     <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
       {visibleStats.map((stat, index) => (
-        <Card 
+        <Card
           key={index}
           className="group relative overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-scale-in"
           style={{ animationDelay: `${index * 100}ms` }}
         >
           {/* Background gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          
+
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
             <CardTitle className="text-sm font-medium transition-colors group-hover:text-primary">{stat.title}</CardTitle>
             <div className={`p-2 rounded-lg ${getGradientClass(index)} shadow-lg group-hover:animate-bounce-subtle transition-transform`}>

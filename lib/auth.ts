@@ -13,7 +13,7 @@ export interface User {
   department: string | null;
   id: number;
   email: string;
-  role: "admin" | "manager" | "member";
+  role: "ADMIN" | "manager" | "member";
   name: string;
   image?: string;
 }
@@ -49,7 +49,7 @@ export interface TeamMember {
 
 export async function signJwt(payload: User) {
   // ✅ CORREÇÃO 1: Espalha o payload em um novo objeto para corresponder ao tipo JWTPayload
-  return new SignJWT({ ...payload }) 
+  return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("1d")
@@ -82,11 +82,11 @@ export async function getCurrentUser(): Promise<User | null> {
     }
 
     const verifiedUser = await verifyJwt(token.value);
-    
+
     if (!verifiedUser) {
       return null;
     }
-    
+
     return verifiedUser;
   } catch (error) {
     console.error("[Auth] Erro ao processar o cookie de autenticação:", error);

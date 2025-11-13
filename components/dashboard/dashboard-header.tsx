@@ -29,7 +29,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
     <header className="sticky top-0 z-50 border-b-2 border-border bg-gradient-to-r from-[var(--accent)] via-blue-900 to-[var(--accent)] text-white backdrop-blur-md shadow-xl">
       {/* Animated border bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 via-blue-500 to-orange-500 animate-shimmer" style={{ backgroundSize: '200% 100%' }} />
-      
+
       <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-4 flex items-center justify-between relative">
         {/* Logo */}
         <div className="flex items-center space-x-2 sm:space-x-6 animate-slide-in-left">
@@ -73,7 +73,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
               <span className="font-medium">{t('nav.tasks')}</span>
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-orange-400 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
             </Link>
-            {(user.role === "admin" || user.role === "manager") && (
+            {(user.role === "ADMIN" || user.role === "manager") && (
               <Link
                 href="/analytics"
                 className="group relative px-3 py-2 text-sm text-white/90 hover:text-white flex items-center space-x-2 transition-all duration-300 rounded-lg hover:bg-white/10"
@@ -83,7 +83,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-orange-400 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
             )}
-            {(user.role === "admin" || user.role === "manager") && (
+            {(user.role === "ADMIN" || user.role === "manager") && (
               <Link
                 href="/reports"
                 className="group relative px-3 py-2 text-sm text-white/90 hover:text-white flex items-center space-x-2 transition-all duration-300 rounded-lg hover:bg-white/10"
@@ -104,7 +104,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
           <span className="text-xs sm:text-sm bg-gradient-to-r from-white/20 to-white/10 backdrop-blur-sm text-white px-2 sm:px-3 py-1.5 rounded-lg capitalize hidden sm:block border border-white/20 shadow-lg">
             {user.role}
           </span>
-          
+
           {/* Menu Mobile - Visível apenas no mobile */}
           <div className="lg:hidden">
             <DropdownMenu>
@@ -136,7 +136,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
                     <span className="group-hover:text-white">{t('nav.tasks')}</span>
                   </Link>
                 </DropdownMenuItem>
-                {(user.role === "admin" || user.role === "manager") && (
+                {(user.role === "ADMIN" || user.role === "manager") && (
                   <DropdownMenuItem asChild>
                     <Link href="/analytics" className="group flex items-center hover:bg-black hover:text-white">
                       <TrendingUp className="mr-2 h-4 w-4 group-hover:text-white" />
@@ -144,7 +144,7 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
                     </Link>
                   </DropdownMenuItem>
                 )}
-                {(user.role === "admin" || user.role === "manager") && (
+                {(user.role === "ADMIN" || user.role === "manager") && (
                   <DropdownMenuItem asChild>
                     <Link href="/reports" className="group flex items-center hover:bg-black hover:text-white">
                       <FileText className="mr-2 h-4 w-4 group-hover:text-white" />
