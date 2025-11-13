@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, CheckSquare, Clock, TrendingUp } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLanguage } from "@/contexts/language-context"
+import { getMembersCount } from "@/api/getMembersCount"
 
 interface DashboardStatsProps {
   userRole: string
@@ -22,6 +23,25 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
   const [stats, setStats] = useState<StatsData | null>(null);
   const [loading, setLoading] = useState(true);
   const { t } = useLanguage();
+
+  const [membersCount, setMembersCount] = useState(0);
+
+  useEffect(() => {
+    const fetchMembersCount = async () => {
+      try {
+        const membersCountResponse = await getMembersCount();
+        setMembersCount(membersCountResponse);
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setLoading(false)
+      }
+    };
+
+    fetchMembersCount();
+  })
+
+
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -60,7 +80,7 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
   const allStats = [
     {
       title: t('dashboard.stats.total_members'),
-      value: stats.totalMembers.toString(),
+      value: membersCount,
       icon: Users,
       description: t('dashboard.stats.members_registered'),
       visible: ["ADMIN", "manager"],
