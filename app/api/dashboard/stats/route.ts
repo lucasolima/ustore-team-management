@@ -14,32 +14,17 @@ export async function GET() {
 
   try {
     // 1. Total de Membros
-    const totalMembers = await prisma.user.count();
-
+    const totalMembers = 0
     // 2. Tarefas Ativas (não concluídas)
-    const activeTasks = await prisma.task.count({
-      where: {
-        status: {
-          not: "concluido",
-        },
-      },
-    });
+    const activeTasks = 0
 
     // 3. Tarefas em Revisão
-    const pendingReviews = await prisma.task.count({
-      where: {
-        status: "revisao",
-      },
-    });
+    const pendingReviews = 0
 
     // 4. Taxa de Conclusão (Performance da Equipe)
-    const totalTasks = await prisma.task.count();
-    const completedTasks = await prisma.task.count({
-      where: {
-        status: "concluido",
-      },
-    });
-    const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+    const totalTasks = 0
+    const completedTasks = 0
+    const completionRate = 0
 
     const stats = {
       totalMembers,

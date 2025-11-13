@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/label"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Loader2 } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
-
 import { login } from "@/api/login"
 import axios from "axios"
 
@@ -28,12 +27,10 @@ export function LoginForm() {
     setError("")
 
     try {
-     const { token, user } = await login(email, password);
-     if (!token) console.error("No token received");
-     localStorage.setItem("authToken", token);
-     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-     console.log("User logged in:", user);
-     router.push("/dashboard");
+      const { token, user } = await login(email, password);
+      if (!token) console.error("No token received");
+      console.log("User logged in:", user);
+      router.push("/dashboard");
 
     } catch (err) {
       setError(t('auth.network_error'))
