@@ -1,33 +1,36 @@
 // app/api/teams/members/route.ts
 
 import { type NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { PrismaClient } from "@prisma/client";
+import { getCurrentUser } from "@/api/getCurrentUser";
 import bcrypt from 'bcryptjs';
+import { cookies } from "next/headers";
+import axios from "axios";
 
-const prisma = new PrismaClient();
 const saltRounds = 10; // Fator de complexidade para o hash
 
 // LISTAR MEMBROS
 export async function GET() {
   const user = await getCurrentUser();
+
   if (!user) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
   try {
-    const members = await prisma.user.findMany({
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        role: true,
-        department: true,
-        phone: true,
-        joinDate: true,
-        status: true,
-      }
+    const cookiesStore = await cookies();
+    const token = cookiesStore.get("auth-token")?.value;
+
+    if (!token) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const response = await axios.get("http://localhost:8080/member/search", {
+      headers: { Authorization: `Bearer ${token}` },
     });
+
+    const members = response.data.content
+    //console.log(members);
+
     return NextResponse.json({ members });
   } catch (error) {
     return NextResponse.json({ error: "Falha ao buscar membros." }, { status: 500 });
@@ -45,14 +48,14 @@ export async function POST(request: NextRequest) {
     const { name, email, role, department, phone, password } = await request.json();
 
     if (!name || !email || !role || !password) {
-        return NextResponse.json({ error: "Nome, e-mail, função e senha são obrigatórios." }, { status: 400 });
+      return NextResponse.json({ error: "Nome, e-mail, função e senha são obrigatórios." }, { status: 400 });
     }
 
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
       return NextResponse.json({ error: "Este e-mail já está em uso." }, { status: 400 });
     }
-    
+
     if (role === "admin" && user.role !== "admin") {
       return NextResponse.json({ error: "Apenas administradores podem criar outros administradores." }, { status: 403 });
     }

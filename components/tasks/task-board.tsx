@@ -48,6 +48,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     try {
       const response = await fetch("/api/tasks")
       const data = await response.json()
+      console.log("Dados:", data.tasks)
       setTasks(data.tasks || [])
 
       // Corrigido para garantir tipo string[]
@@ -73,6 +74,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     try {
       const response = await fetch("/api/teams/members")
       const data = await response.json()
+      console.log("Membros: ", data.members);
       setTeamMembers(data.members?.map((m: any) => ({ id: m.id, name: m.name })) || [])
     } catch (error) { console.error(t('tasks.team_members_error'), error) }
   }
@@ -116,9 +118,9 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
   const handleDragEnd = (event: DragEndEvent) => {
     setActiveTask(null)
     const { active, over } = event
-    
+
     console.log('Drag end event:', { active: active.id, over: over?.id, overData: over?.data.current })
-    
+
     if (!over) return
     const activeId = active.id
     const overId = over.id
@@ -127,9 +129,9 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     const isActiveTask = active.data.current?.type === 'Task'
     const isOverTask = over.data.current?.type === 'Task'
     const isOverColumn = over.data.current?.type === 'Column'
-    
+
     console.log('Drop types:', { isActiveTask, isOverTask, isOverColumn })
-    
+
     if (!isActiveTask) return
 
     const activeTask = tasks.find(t => t.id === activeId)
@@ -139,7 +141,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     if (isOverTask) {
       const overTask = tasks.find(t => t.id === overId)
       if (!overTask) return
-      
+
       // Se é a mesma coluna, apenas reordena
       if (activeTask.status === overTask.status) {
         setTasks(currentTasks => {
@@ -149,7 +151,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
         })
         return
       }
-      
+
       // Se é coluna diferente, muda o status para a coluna da tarefa de destino
       if (activeTask.status !== overTask.status) {
         handleStatusChange(activeId as number, overTask.status)
@@ -161,7 +163,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     if (isOverColumn) {
       const newStatus = overId as Task['status']
       console.log('Dropping on column:', { currentStatus: activeTask.status, newStatus })
-      
+
       if (activeTask.status !== newStatus) {
         handleStatusChange(activeId as number, newStatus)
       }
@@ -212,7 +214,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
       <DragOverlay>
         {activeTask && (
           <div className="scale-105 shadow-2xl cursor-grabbing opacity-90">
-            <TaskCard task={activeTask} onClick={() => {}} userRole={userRole} userId={userId} isDragging />
+            <TaskCard task={activeTask} onClick={() => { }} userRole={userRole} userId={userId} isDragging />
           </div>
         )}
       </DragOverlay>

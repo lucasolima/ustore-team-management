@@ -18,11 +18,11 @@ interface TeamMember {
   id: number
   name: string
   email: string
-  role: "admin" | "manager" | "member"
+  role: "ADMIN" | "MANAGER" | "MEMBER"
   department: string
   phone?: string
   joinDate: string
-  status: "active" | "inactive"
+  status: "ACTIVE" | "INACTIVE"
 }
 
 interface TeamMembersListProps {
@@ -104,11 +104,11 @@ export function TeamMembersList({ userRole }: TeamMembersListProps) {
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
-      case "admin":
+      case "ADMIN":
         return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
-      case "manager":
+      case "MANAGER":
         return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
-      case "member":
+      case "MEMBER":
         return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
       default:
         return "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
@@ -116,28 +116,28 @@ export function TeamMembersList({ userRole }: TeamMembersListProps) {
   }
 
   const getStatusBadgeColor = (status: string) => {
-    return status === "active"
+    return status === "ACTIVE"
       ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
       : "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
   }
 
   const canEditMember = (memberRole: string) => {
-    if (userRole === "admin") return true
-    if (userRole === "manager" && memberRole === "member") return true
+    if (userRole === "ADMIN") return true
+    if (userRole === "MANAGER" && memberRole === "MEMBER") return true
     return false
   }
 
   const canDeleteMember = (memberRole: string) => {
-    return userRole === "admin" && memberRole !== "admin"
+    return userRole === "ADMIN" && memberRole !== "MANAGER"
   }
 
   // Funções de tradução
-  const translateRole = (role: "admin" | "manager" | "member") => {
-    return t(`common.roles.${role}`)
+  const translateRole = (role: "ADMIN" | "MANAGER" | "MEMBER") => {
+    return t(`${role}`)
   }
 
-  const translateStatus = (status: "active" | "inactive") => {
-    return t(`common.status.${status}`)
+  const translateStatus = (status: "ACTIVE" | "INACTIVE") => {
+    return t(`${status}`)
   }
 
 
@@ -217,8 +217,8 @@ export function TeamMembersList({ userRole }: TeamMembersListProps) {
                 <Badge className={getStatusBadgeColor(member.status)}>{translateStatus(member.status)}</Badge>
               </div>
               <p className="text-xs text-muted-foreground">
-                {t('teams.joined_on')} {format(new Date(member.joinDate), 'dd/MM/yyyy', { 
-                  locale: language === 'pt' ? ptBR : enUS 
+                {t('teams.joined_on')} {format(new Date(member.joinDate), 'dd/MM/yyyy', {
+                  locale: language === 'pt' ? ptBR : enUS
                 })}
               </p>
             </CardContent>

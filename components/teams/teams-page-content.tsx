@@ -22,7 +22,7 @@ export function TeamsPageContent({ user }: TeamsPageContentProps) {
           {t('teams.description')}
         </p>
       </div>
-      {(user.role === "admin" || user.role === "manager") && (
+      {(user.role === "ADMIN" || user.role === "MANAGER") && (
         <div className="animate-scale-in" style={{ animationDelay: '200ms' }}>
           <AddMemberButton />
         </div>

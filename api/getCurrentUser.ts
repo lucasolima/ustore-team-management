@@ -19,7 +19,7 @@ export async function getCurrentUser() {
     });
 
     const user = userResponse.data.content[0];
-    console.log(user);
+    //console.log(user);
 
     return user;
 

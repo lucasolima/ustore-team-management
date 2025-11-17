@@ -27,7 +27,6 @@ export async function GET() {
 
     const rawTasks = response.data.content;
 
-    console.log(rawTasks);
 
     // Formata os dados para corresponder à interface `Task` que o frontend espera
     let tasks = rawTasks.map(task => ({
@@ -40,10 +39,11 @@ export async function GET() {
     }));
 
     // Aplica o filtro de permissão como antes
-    if (user.role === "member") {
+    if (user.role === "MEMBER") {
       tasks = tasks.filter((task) => task.assigneeId === user.id || task.createdById === user.id);
     }
 
+    console.log(tasks)
     return NextResponse.json({ tasks });
 
   } catch (error) {
