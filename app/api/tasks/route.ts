@@ -1,10 +1,10 @@
 // Mentoria/app/api/tasks/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { PrismaClient } from "@prisma/client";
+import { getCurrentUser } from "@/api/getCurrentUser";
+import { cookies } from "next/headers";
+import axios from "axios";
 
-const prisma = new PrismaClient();
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -14,25 +14,29 @@ export async function GET() {
   }
 
   try {
-    // Busca as tarefas do banco de dados, incluindo os dados do responsável e do criador
-    const dbTasks = await prisma.task.findMany({
-      include: {
-        assignee: true, // Inclui o objeto User relacionado via assigneeId
-        createdBy: true,  // Inclui o objeto User relacionado via createdById
-      },
-      orderBy: {
-        createdAt: 'desc' // Ordena as tarefas mais recentes primeiro
-      }
+    const cookieStore = await cookies();
+    const token = cookieStore.get("auth-token")?.value;
+
+    if (!token) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const response = await axios.get("http://localhost:8080/tasks", {
+      headers: { Authorization: `Bearer ${token}` },
     });
 
+    const rawTasks = response.data.content;
+
+    console.log(rawTasks);
+
     // Formata os dados para corresponder à interface `Task` que o frontend espera
-    let tasks = dbTasks.map(task => ({
+    let tasks = rawTasks.map(task => ({
       ...task,
-      dueDate: task.dueDate.toISOString().split('T')[0], // Formata a data
+      dueDate: task.dueDate, // Formata a data
       assigneeName: task.assignee.name, // Adiciona o nome do responsável
       assigneeDepartment: task.assignee.department, // Adicionado
       createdByName: task.createdBy.name, // Adiciona o nome do criador
-      tags: task.tags ? task.tags.split(',') : [], // Converte a string de tags em um array
+      tags: task.tags ? task.tags : [], // Converte a string de tags em um array
     }));
 
     // Aplica o filtro de permissão como antes
