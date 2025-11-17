@@ -19,15 +19,15 @@ export interface User {
 }
 
 export interface Task {
-  id: number;
+  id: string; // UUID do Spring API
   title: string;
   description: string;
   status: "a-fazer" | "em-progresso" | "revisao" | "concluido";
   priority: "low" | "medium" | "high" | "urgent";
-  assigneeId: number;
+  assigneeId?: number;
   assigneeName: string;
   assigneeDepartment?: string;
-  createdBy: number;
+  createdById?: number;
   createdByName: string;
   dueDate: string;
   createdAt: string;

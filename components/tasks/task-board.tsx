@@ -93,7 +93,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
     }
     if (filters.status) filtered = filtered.filter(task => task.status === filters.status)
     if (filters.priority) filtered = filtered.filter(task => task.priority === filters.priority)
-    if (filters.assignee) filtered = filtered.filter(task => task.assigneeId.toString() === filters.assignee)
+    if (filters.assignee) filtered = filtered.filter(task => task.assigneeId?.toString() === filters.assignee)
     if (filters.project) filtered = filtered.filter(task => task.project === filters.project)
     if (filters.department) filtered = filtered.filter(task => task.assigneeDepartment === filters.department) // Adicionado
     if (filters.dueDateFrom) filtered = filtered.filter(task => new Date(task.dueDate) >= filters.dueDateFrom!)
@@ -154,7 +154,7 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
 
       // Se é coluna diferente, muda o status para a coluna da tarefa de destino
       if (activeTask.status !== overTask.status) {
-        handleStatusChange(activeId as number, overTask.status)
+        handleStatusChange(activeId as string, overTask.status)
         return
       }
     }
@@ -165,12 +165,12 @@ export function TaskBoard({ userRole, userId }: TaskBoardProps) {
       console.log('Dropping on column:', { currentStatus: activeTask.status, newStatus })
 
       if (activeTask.status !== newStatus) {
-        handleStatusChange(activeId as number, newStatus)
+        handleStatusChange(activeId as string, newStatus)
       }
     }
   }
 
-  const handleStatusChange = async (taskId: number, newStatus: Task["status"]) => {
+  const handleStatusChange = async (taskId: string, newStatus: Task["status"]) => {
     setTasks(prev => prev.map(task => task.id === taskId ? { ...task, status: newStatus } : task))
     try {
       const response = await fetch(`/api/tasks/${taskId}`, {

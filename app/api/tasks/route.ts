@@ -5,6 +5,21 @@ import { getCurrentUser } from "@/api/getCurrentUser";
 import { cookies } from "next/headers";
 import axios from "axios";
 
+// Mapeamento de status: Spring API -> Frontend
+const statusMap: Record<string, "a-fazer" | "em-progresso" | "revisao" | "concluido"> = {
+  "TO_DO": "a-fazer",
+  "IN_PROGRESS": "em-progresso",
+  "REVIEW": "revisao",
+  "DONE": "concluido",
+};
+
+// Mapeamento de prioridades: Spring API -> Frontend
+const priorityMap: Record<string, "low" | "medium" | "high" | "urgent"> = {
+  "LOW": "low",
+  "MEDIUM": "medium",
+  "HIGH": "high",
+  "URGENT": "urgent",
+};
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -27,20 +42,28 @@ export async function GET() {
 
     const rawTasks = response.data.content;
 
-
     // Formata os dados para corresponder à interface `Task` que o frontend espera
-    let tasks = rawTasks.map(task => ({
-      ...task,
-      dueDate: task.dueDate, // Formata a data
-      assigneeName: task.assignee.name, // Adiciona o nome do responsável
-      assigneeDepartment: task.assignee.department, // Adicionado
-      createdByName: task.createdBy.name, // Adiciona o nome do criador
-      tags: task.tags ? task.tags : [], // Converte a string de tags em um array
+    let tasks = rawTasks.map((task: any) => ({
+      id: task.id, // UUID string vindo do Spring
+      title: task.title,
+      description: task.description || "",
+      status: statusMap[task.status] || "a-fazer",
+      priority: priorityMap[task.priority] || "medium",
+      assigneeId: task.assignee?.id,
+      assigneeName: task.assignee?.name || "Não atribuído",
+      assigneeDepartment: task.assignee?.department || "",
+      createdById: task.createdBy?.id,
+      createdByName: task.createdBy?.name || "Desconhecido",
+      dueDate: task.dueDate,
+      createdAt: task.createdAt,
+      updatedAt: task.updatedAt,
+      project: task.project || "",
+      tags: Array.isArray(task.tags) ? task.tags : [],
     }));
 
     // Aplica o filtro de permissão como antes
     if (user.role === "MEMBER") {
-      tasks = tasks.filter((task) => task.assigneeId === user.id || task.createdById === user.id);
+      tasks = tasks.filter((task: any) => task.assigneeId === user.id || task.createdById === user.id);
     }
 
     console.log(tasks)
@@ -52,36 +75,36 @@ export async function GET() {
   }
 }
 
-export async function POST(request: NextRequest) {
-  const user = await getCurrentUser();
+// export async function POST(request: NextRequest) {
+//   const user = await getCurrentUser();
 
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+//   if (!user) {
+//     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+//   }
 
-  try {
-    const body = await request.json();
+//   try {
+//     const body = await request.json();
 
-    // Converte o array de tags em uma string CSV para salvar no banco
-    const tagsCSV = Array.isArray(body.tags) ? body.tags.join(',') : null;
+//     // Converte o array de tags em uma string CSV para salvar no banco
+//     const tagsCSV = Array.isArray(body.tags) ? body.tags.join(',') : null;
 
-    const newTask = await prisma.task.create({
-      data: {
-        title: body.title,
-        description: body.description || "",
-        status: "a-fazer",
-        priority: body.priority,
-        assigneeId: body.assigneeId,
-        createdById: user.id, // Usa o ID do usuário logado
-        dueDate: new Date(body.dueDate),
-        project: body.project || "",
-        tags: tagsCSV,
-      },
-    });
+//     const newTask = await prisma.task.create({
+//       data: {
+//         title: body.title,
+//         description: body.description || "",
+//         status: "a-fazer",
+//         priority: body.priority,
+//         assigneeId: body.assigneeId,
+//         createdById: user.id, // Usa o ID do usuário logado
+//         dueDate: new Date(body.dueDate),
+//         project: body.project || "",
+//         tags: tagsCSV,
+//       },
+//     });
 
-    return NextResponse.json({ task: newTask }, { status: 201 });
-  } catch (error) {
-    console.error("Falha ao criar tarefa:", error);
-    return NextResponse.json({ error: "Dados inválidos para criar a tarefa." }, { status: 400 });
-  }
-}
+//     return NextResponse.json({ task: newTask }, { status: 201 });
+//   } catch (error) {
+//     console.error("Falha ao criar tarefa:", error);
+//     return NextResponse.json({ error: "Dados inválidos para criar a tarefa." }, { status: 400 });
+//   }
+// }

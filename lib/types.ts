@@ -1,13 +1,13 @@
 export interface Task {
-  assigneeDepartment: any
-  id: number
+  id: string  // UUID do Spring API
   title: string
   description: string
   status: "a-fazer" | "em-progresso" | "revisao" | "concluido"
   priority: "low" | "medium" | "high" | "urgent"
-  assigneeId: number
+  assigneeId?: number
   assigneeName: string
-  createdBy: number
+  assigneeDepartment?: string
+  createdById?: number
   createdByName: string
   dueDate: string
   createdAt: string
