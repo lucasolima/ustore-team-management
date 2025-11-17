@@ -1,5 +1,3 @@
-
-// app/api/members-count/route.ts
 import axios from "axios";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -13,15 +11,17 @@ export async function GET() {
       return NextResponse.json({ count: 0 }, { status: 401 });
     }
 
-    const response = await axios.get("http://localhost:8080/member/search", {
+    const response = await axios.get("http://localhost:8080/api/dashboard", {
       headers: { Authorization: `Bearer ${token}` },
     });
 
-    const membersCount = response.data.content.length;
+    const dashboardStats = response.data;
+    //console.log("Retorno: ", dashboardStats)
 
-    return NextResponse.json({ count: membersCount });
+
+    return NextResponse.json({ stats: dashboardStats });
   } catch (error) {
-    console.error("Erro ao buscar membros:", error);
+    console.error("Erro ao buscar informações:", error);
     return NextResponse.json({ count: 0 }, { status: 500 });
   }
 }

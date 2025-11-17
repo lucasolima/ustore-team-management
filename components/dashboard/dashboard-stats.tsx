@@ -23,31 +23,13 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
   const [loading, setLoading] = useState(true);
   const { t } = useLanguage();
 
-  const [membersCount, setMembersCount] = useState(0);
-
-  useEffect(() => {
-    const fetchMembersCount = async () => {
-      try {
-        const res = await fetch('/api/members-count');
-        const data = await res.json();
-        setMembersCount(data.count);
-      } catch (error) {
-        console.error("Failed to fetch members count:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchMembersCount();
-  }, [])
-
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('/api/dashboard/stats');
+        const response = await fetch('/api/dashboard-stats');
         const data = await response.json();
-        setStats(data);
+        setStats(data.stats);
       } catch (error) {
         console.error("Failed to fetch dashboard stats:", error);
       } finally {
@@ -79,7 +61,7 @@ export function DashboardStats({ userRole }: DashboardStatsProps) {
   const allStats = [
     {
       title: t('dashboard.stats.total_members'),
-      value: membersCount,
+      value: stats.totalMembers.toString(),
       icon: Users,
       description: t('dashboard.stats.members_registered'),
       visible: ["ADMIN", "manager"],
